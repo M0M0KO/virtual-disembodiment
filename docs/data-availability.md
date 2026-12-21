@@ -1,4 +1,6 @@
-# Data and code availability
+# Data availability
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md)
 
 The procedural sedation recordings used for the original validation and development analyses are available as [DOSE-I version 1 from Zenodo](https://doi.org/10.5281/zenodo.18483292), subject to the accompanying dataset-use terms. This repository links to the provider and does not redistribute the recordings. The protected evaluation split did not contribute to the diagnostic readout or direct-state intervention findings.
 

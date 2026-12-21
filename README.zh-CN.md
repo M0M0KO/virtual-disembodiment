@@ -1,12 +1,21 @@
 # Virtual Disembodiment｜虚拟去具身化
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#快速上手)
+[![Release](https://img.shields.io/github/v/release/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/releases)
+[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/forks)
+
 [English](README.md) · [代码版本 v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0) · [方法](docs/methods.md) · [复现](docs/reproduction.md)
 
-论文 *Decodable physiological information and predictive dependence in a brain–body model of propofol sedation* 的配套代码。
+本仓库提供以下文稿的配套代码和材料。
 
-## 研究问题
+**Decodable physiological information and predictive dependence in a brain–body model of propofol sedation**
 
-身体输入怎样改变脑电预测模型的内部表征？表征中能够读出的信息，与模型预测未来脑电时实际使用的信息，是否一致？
+## 研究概述
+
+我们考察脑电预测模型是否使用了独立解码器能从内部状态中读出的信息。削弱可读出脑电的方向后，近期脑电的解码误差增大，对一秒后脑电预测的影响仍不确定。
 
 我们使用丙泊酚镇静期间的 EEG、外周生理信号和指定给药情景，比较身体输入对内部信息组织、EEG 可读性和未来 EEG 预测的影响。读出器在校准参与者上拟合，在独立评价参与者上评分。
 
@@ -24,6 +33,8 @@
 
 ## 快速上手
 
+### 环境与命令
+
 需要 Python 3.10 或更高版本。下载源码、进入仓库根目录，并创建和激活虚拟环境后运行：
 
 ```bash
@@ -33,12 +44,22 @@ python -m examples.check_readout
 python -m examples.check_subspace
 ```
 
+### 预期输出
+
 | 示例 | 内容 | 输出 |
 | --- | --- | --- |
 | `examples.check_readout` | 在生成数据上比较固定读出和条件匹配读出，校准与评价参与者分离 | 两种读出器的 MAE |
 | `examples.check_subspace` | 检查子空间的秩、正交性和逐状态位移范数匹配 | 最大位移范数差 |
 
 两个示例验证读出与干预算子的实现，无需真实记录或模型检查点。
+
+## 图表与分析
+
+[分析指南](docs/reproduction.md) · 源表提供研究估计值。示例使用生成数据，不复算受试者预测。
+
+| 图号或分析 | 图件、代码或方法 | 来源 |
+| --- | --- | --- |
+| EEG | [methods.md](docs/methods.md) | [eeg_subspace_effects.csv](source_tables/eeg_subspace_effects.csv) |
 
 ## 复现范围
 
@@ -61,7 +82,7 @@ python -m examples.check_subspace
 | [`examples/`](examples/) · [`tests/`](tests/) | 生成数据示例与软件检查 |
 | [`source_tables/`](source_tables/) | 汇总结果源表 |
 
-## 数据
+## 数据获取
 
 原始数据来自 [DOSE-I v1](https://doi.org/10.5281/zenodo.18483292)，获取和使用遵循数据提供方的条款。本仓库发布研究代码与汇总源表；参与者级记录、训练好的模型和完整研究的输入清单未随本版提供。具体范围见[数据可用性说明](docs/data-availability.md)。
 
@@ -72,3 +93,7 @@ python -m examples.check_subspace
 ## 许可
 
 代码与软件文档采用 [MIT 许可证](LICENSE)。原始数据遵循提供方条款，数据许可与软件许可分别适用。
+
+## 联系与反馈
+
+如有代码或复现问题，请在 [Issues](https://github.com/M0M0KO/virtual-disembodiment/issues) 中附上所用版本和运行命令。

@@ -1,5 +1,9 @@
 # Reproduction guide
 
+[English](../README.md) · [中文](../README.zh-CN.md) · [Data](../docs/data-availability.md)
+
+The source table contains study estimates. The examples use generated inputs and do not reproduce participant forecasts.
+
 ## Software verification
 
 The root README commands exercise the tested portable code paths. Unit tests cover participant grouping, causal windows, paired interventions and score alignment. The generated readout example uses disjoint calibration and evaluation participants. The generated direct-state example checks that the target and control bases are orthogonal, each edit has the same per-state norm, and the targeted change alters the fitted reader. These checks use no clinical data or model checkpoints.

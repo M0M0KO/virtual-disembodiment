@@ -1,4 +1,6 @@
-# Study design
+# Methods
+
+[English](../README.md) · [中文](../README.zh-CN.md) · [Reproduction](../docs/reproduction.md) · [Data](../docs/data-availability.md)
 
 The original validation benchmark used standardized future EEG features. Given a 60-second history, the model scored 1-, 5-, and 15-second EEG targets under a common specified dosing schedule. Future EEG and physiology were withheld. The primary continuous ranked probability score (CRPS) weights were 0.2, 0.3, and 0.5. The 5% relative improvement criterion compared the coupled model with the strongest preselected neural-history comparator. That criterion was unmet.
 
