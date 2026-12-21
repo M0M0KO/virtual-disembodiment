@@ -1,12 +1,21 @@
 # Virtual Disembodiment
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#getting-started)
+[![Release](https://img.shields.io/github/v/release/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/releases)
+[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/forks)
+
 [中文](README.zh-CN.md) · [Code v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0) · [Methods](docs/methods.md) · [Reproduction](docs/reproduction.md)
 
-Code accompanying *Decodable physiological information and predictive dependence in a brain–body model of propofol sedation*.
+This repository contains code and supporting materials for the following manuscript.
 
-## Research question
+**Decodable physiological information and predictive dependence in a brain–body model of propofol sedation**
 
-How does body input change the internal representations of an EEG forecasting model? Does the information accessible to a reader correspond to the information used by the model's native forecast?
+## Overview
+
+We examined whether an EEG forecasting model uses the information that a separate decoder can extract from its internal state. Attenuating EEG-readable directions impaired decoding of recent EEG. The effect on the one-second forecast remained uncertain.
 
 We study EEG, peripheral physiology and a specified dosing scenario during propofol sedation. We compare internal information organization, EEG accessibility and future-EEG prediction. Readers are fit on calibration participants and scored on distinct evaluation participants.
 
@@ -22,7 +31,9 @@ Readout MAE measures access to recent observed EEG in the model state; CRPS meas
 
 The [direct-state source table](source_tables/eeg_subspace_effects.csv) covers 16 participants, 1,437 matched windows and five frozen model seeds. Seeds are averaged within participants before paired participant-level effects and intervals are computed.
 
-## Quick start
+## Getting started
+
+### Environment and commands
 
 Use Python 3.10 or later. Download the source, enter the repository root, and create and activate a virtual environment before running:
 
@@ -33,6 +44,8 @@ python -m examples.check_readout
 python -m examples.check_subspace
 ```
 
+### Expected outputs
+
 | Example | What it checks | Output |
 | --- | --- | --- |
 | `examples.check_readout` | Fixed and condition-matched readers on generated data with disjoint calibration and evaluation participants | MAE for both readers |
@@ -40,7 +53,15 @@ python -m examples.check_subspace
 
 Both examples verify reader and intervention operators without recordings or model checkpoints.
 
-## Reproduction coverage
+## Figures and analyses
+
+[Analysis guide](docs/reproduction.md) · The source table contains study estimates. The examples use generated inputs and do not reproduce participant forecasts.
+
+| Figure or analysis | Figure, code or method | Source |
+| --- | --- | --- |
+| EEG | [methods.md](docs/methods.md) | [eeg_subspace_effects.csv](source_tables/eeg_subspace_effects.csv) |
+
+## Reproduction scope
 
 | Analysis | Included here | Additional study inputs |
 | --- | --- | --- |
@@ -61,7 +82,7 @@ The original study scores 1-, 5- and 15-s EEG targets with CRPS weights of 0.2, 
 | [`examples/`](examples/) · [`tests/`](tests/) | Generated-data examples and software checks |
 | [`source_tables/`](source_tables/) | Aggregate result tables |
 
-## Data
+## Data availability
 
 Source recordings are available from [DOSE-I v1](https://doi.org/10.5281/zenodo.18483292), under the provider's data-use terms. This repository distributes research code and aggregate source tables. Participant-level recordings, trained models and the complete study input manifests are not included in this version. See [data availability](docs/data-availability.md) for details.
 
@@ -72,3 +93,7 @@ Cite the study using the manuscript title above. When citing code, include the [
 ## License
 
 Code and software documentation are available under the [MIT License](LICENSE). Source recordings retain the provider's terms; data and software licenses apply separately.
+
+## Contact
+
+For questions about the code or results, [open an issue](https://github.com/M0M0KO/virtual-disembodiment/issues). Include the version and the command you ran.
