@@ -1,4 +1,8 @@
-# Study design
+# Methods
+
+[English](../README.md) · [中文](../README.zh-CN.md) · **Methods** · [Figures and analyses](../README.md#figures-and-analyses) · [Reproduction guide](reproduction.md) · [Data sources](data-availability.md) · [Downloads](../DOWNLOADS.md)
+
+The [aggregate contrasts](../data/panels/eeg_subspace_effects.csv) report how targeted and random changes affected the readout and the forecast.
 
 The original validation benchmark used standardized future EEG features. Given a 60-second history, the model scored 1-, 5-, and 15-second EEG targets under a common specified dosing schedule. Future EEG and physiology were withheld. The primary continuous ranked probability score (CRPS) weights were 0.2, 0.3, and 0.5. The 5% relative improvement criterion compared the coupled model with the strongest preselected neural-history comparator. That criterion was unmet.
 

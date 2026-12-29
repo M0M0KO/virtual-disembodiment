@@ -1,0 +1,9 @@
+lineage,left,right,state,dim,subset,people,effect,lo,hi,p,metric
+four,eeg_all_body,eeg,brain_encode,full,matched,15,0.8566983742558565,0.8347165842773565,0.8781402817826133,,cka
+four,eeg_all_body,eeg,brain_roll1,full,matched,15,0.9181054595691138,0.9004187526646928,0.9358590851394658,,cka
+four,eeg_all_body,eeg,brain_roll5,full,matched,15,0.8839480702946172,0.8586946190454996,0.9084707435702464,,cka
+four,eeg_all_body,eeg,brain_roll15,full,matched,15,0.8477830320245069,0.8124717280266548,0.8820051654926255,,cka
+four,eeg_all_body,eeg,brain_encode,full,matched,15,0.8199068076104051,0.7776904133173438,0.8587240969785618,,rsa
+four,eeg_all_body,eeg,brain_roll1,full,matched,15,0.9112844896072496,0.8887075785468304,0.932243497900608,,rsa
+four,eeg_all_body,eeg,brain_roll5,full,matched,15,0.8794080952596796,0.8456050299358305,0.9117219963676833,,rsa
+four,eeg_all_body,eeg,brain_roll15,full,matched,15,0.8390275458910692,0.7891680805217606,0.8858498059390201,,rsa

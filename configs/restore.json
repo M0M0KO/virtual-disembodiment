@@ -1,0 +1,938 @@
+{
+ "DOWNLOADS.md": [
+  [
+   3,
+   16,
+   []
+  ],
+  [
+   21,
+   24,
+   [
+    "| Download or reference | Contents |\n"
+   ]
+  ],
+  [
+   25,
+   27,
+   [
+    "| [v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0) | Release notes and source archives · 发布说明与源码压缩包 |\n",
+    "| [Source ZIP · v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/archive/refs/tags/v0.1.0.zip) | EEG analysis code, software examples and aggregate contrasts · 脑电分析代码、软件示例和汇总对照 |\n",
+    "| [Current ZIP](https://github.com/M0M0KO/virtual-disembodiment/archive/refs/heads/main.zip) | Current files on the main branch, including the latest guides · 主分支当前文件及最新说明 |\n",
+    "| [Source table](source_tables/eeg_subspace_effects.csv) | 源表 · [source_tables/eeg_subspace_effects.csv](source_tables/eeg_subspace_effects.csv) |\n",
+    "| [Examples](examples/) | 示例 · [examples](examples/) |\n"
+   ]
+  ]
+ ],
+ "README.md": [
+  [
+   3,
+   6,
+   [
+    "[![Release](https://img.shields.io/github/v/release/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/releases)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "**Manuscript associated with this snapshot** · *Decodable physiological information and predictive dependence in a brain–body model of propofol sedation*\n",
+    "\n",
+    "[Retrospective training and the five development figures](docs/archived-workflow.md)\n"
+   ]
+  ],
+  [
+   24,
+   25,
+   [
+    "**Reading the results** · The readout measures access to recent EEG. The forecast measures how well the model predicts future EEG. Lower error is better for both.\n"
+   ]
+  ],
+  [
+   26,
+   29,
+   [
+    "**Source data** · [EEG subspace effects](source_tables/eeg_subspace_effects.csv) · [Body inputs · seven contrasts and redraw](docs/reproduction.md#body-input-contrasts) · [Intervention code](scripts/dev_eeg_subspace.py)\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "Mean absolute error (MAE) measures readout error. The continuous ranked probability score (CRPS) measures probabilistic forecast error. The 12.59% reduction pertains to the readout. The CRPS interval includes zero, and we did not test equivalence.\n",
+    "\n",
+    "The [direct-state source table](source_tables/eeg_subspace_effects.csv) covers 16 participants, 1,437 matched windows and five frozen model seeds. Seeds are averaged within participants before paired participant-level effects and intervals are computed.\n",
+    "\n",
+    "![Direct-state comparison against matched random and no edit, with reported 95% intervals](docs/contrast-check.svg)\n",
+    "\n",
+    "This [derived chart](examples/plot_contrasts.py) displays the four public estimates and intervals. The 1-s interval includes zero against the matched control and excludes zero against no edit. These comparisons answer different questions. The chart does not reconstruct individual outcomes or the original manuscript figure.\n"
+   ]
+  ],
+  [
+   40,
+   43,
+   [
+    "Run from the repository root. See the [workflow and scope](docs/replay.md).\n"
+   ]
+  ],
+  [
+   46,
+   48,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "Recalculate seven body-minus-reference differences from group means (absolute tolerance 1e−12). Check the reported intervals for four edit effects. Redraw two aggregate charts. Participant bootstraps and protected evaluations require separate inputs.\n",
+    "\n",
+    "To redraw the aggregate summary, use only Python 3.10+ from this checkout. Choose a new output filename.\n",
+    "\n",
+    "```bash\n",
+    "python -m examples.plot_contrasts contrast-check.svg\n",
+    "```\n",
+    "\n",
+    "The commands on this page refer to this source revision. The historical [v0.1.0 archive](DOWNLOADS.md) predates the new checks.\n",
+    "\n",
+    "### Environment and commands\n",
+    "\n",
+    "Use Python 3.10 or later. Download the source, enter the repository root, and create and activate a virtual environment before running the examples.\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install -e \".[dynamics]\"\n",
+    "python -m unittest discover -s tests -v\n",
+    "python -m examples.check_readout\n",
+    "python -m examples.check_subspace\n",
+    "python -m examples.check_forecast\n"
+   ]
+  ],
+  [
+   52,
+   53,
+   [
+    "| Example | What it checks | Output |\n",
+    "| --- | --- | --- |\n",
+    "| [examples.check_readout](examples/check_readout.py) | Fixed and condition-matched readers on generated data with disjoint calibration and evaluation participants | MAE for both readers |\n",
+    "| [examples.check_subspace](examples/check_subspace.py) | Subspace rank, orthogonality and matched per-state displacement norms | Maximum displacement-norm difference |\n",
+    "| [examples.check_forecast](examples/check_forecast.py) | Aligned windows and participant-weighted Gaussian CRPS at 1, 5 and 15 s | Two example scores and rejection of a mismatched window |\n",
+    "\n",
+    "The three software examples use generated inputs. The [analysis guide](docs/reproduction.md) maps each figure to its sources and specifies the restricted inputs needed to check the readout reduction, direct contrasts and validation criterion.\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "Links show independent group redraws. Missing inputs and analytic entry points are listed separately. Install Matplotlib for the body chart.\n"
+   ]
+  ],
+  [
+   59,
+   60,
+   [
+    "python -m examples.plot_body body.svg\n",
+    "python -m examples.plot_contrasts comparison.svg\n"
+   ]
+  ],
+  [
+   61,
+   63,
+   []
+  ],
+  [
+   68,
+   74,
+   [
+    "| Figure 1 | Computational framework | [Panel data](docs/panel-guide.md#figure-1) | Unavailable |\n",
+    "| [Figure 2](docs/body.svg) | Readout and forecast errors | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](examples/plot_body.py) |\n",
+    "| Figure 3 | Relative readout errors | [Panel data](docs/panel-guide.md#figure-3) | Unavailable |\n",
+    "| Figure 4 | Condition-matched refitting | [Panel data](docs/panel-guide.md#figure-4) | Unavailable |\n",
+    "| Figure 5 | Sensitivity and calibration | [Panel data](docs/panel-guide.md#figure-5) | Unavailable |\n",
+    "| [Figure 6](docs/contrast-check.svg) | State attenuation | [Panel data](docs/panel-guide.md#figure-6) | [Plot script](examples/plot_contrasts.py) |\n"
+   ]
+  ],
+  [
+   75,
+   76,
+   [
+    "### Analysis details\n",
+    "\n",
+    "The aggregate table contains the study estimates. The examples illustrate the operations using generated data.\n",
+    "\n",
+    "| Figure or analysis | Comparison | Code and sources |\n",
+    "| --- | --- | --- |\n",
+    "| EEG readout | Compare fixed and refitted readouts | [dev_representation_metrics.py](scripts/dev_representation_metrics.py) · [check_readout.py](examples/check_readout.py) |\n",
+    "| State intervention | Compare targeted changes with matched random changes and no edit | [dev_eeg_subspace.py](scripts/dev_eeg_subspace.py) · [eeg_subspace_effects.csv](source_tables/eeg_subspace_effects.csv) |\n",
+    "| Matched development summaries | Independently estimate reader recovery or direct effects from approved per-seed losses | [development_summary.py](src/virtual_disembodiment/development_summary.py) |\n",
+    "| Forecast validation | Score the same eligible windows for both models | [prediction_scores.py](src/virtual_disembodiment/prediction_scores.py) · [fidelity_gate.py](src/virtual_disembodiment/fidelity_gate.py) |\n",
+    "| Intervention checks | Check rank and displacement matching | [methods.md](docs/methods.md) · [check_subspace.py](examples/check_subspace.py) |\n",
+    "\n",
+    "With authorized inputs, use `--replay-readout` to check the interval in the original resampling order. Run `python -m examples.check_forecast --summary /secure/validation.json` to check the 5% criterion from three archived horizon scores per model. Neither command fits a model or reopens a protected test. Keep inputs outside this checkout. See the [reproduction guide](docs/reproduction.md) for formats and limitations.\n"
+   ]
+  ],
+  [
+   81,
+   84,
+   [
+    "| L1 · Redraw | 2 group charts | Individual distributions unavailable |\n",
+    "| L2 · Recalculate | Difference checks | Paired records for bootstrap |\n",
+    "| L3 · Rerun | Training code | Approved windows, roles and checkpoints |\n"
+   ]
+  ],
+  [
+   85,
+   86,
+   [
+    "### Evidence and limits\n"
+   ]
+  ],
+  [
+   87,
+   88,
+   [
+    "| Analysis | Included here | Additional inputs |\n",
+    "| --- | --- | --- |\n",
+    "| Future-EEG prediction | Causal features, windows, native dynamics and probabilistic scoring | Source signals, frozen participant roles, dosing scenario, checkpoints and evaluation arrays |\n",
+    "| Representation geometry and reader recovery | Geometry and ridge utilities, generated-data examples | Condition-specific states, matched windows and participant-level results |\n",
+    "| EEG-readable subspace intervention | Subspace fitting, state edits, generated-data example and four aggregate effects | Five frozen models, evaluation arrays and per-window intervention records |\n",
+    "\n",
+    "The original study scores 1-, 5- and 15-s EEG targets with CRPS weights of 0.2, 0.3 and 0.5. Development readouts and model interventions are exploratory analyses. The original validation conclusion and 5% criterion are unchanged. See the [reproduction guide](docs/reproduction.md) for methods and input requirements.\n",
+    "\n",
+    "[Methods](docs/methods.md) · [Reproduction guide](docs/reproduction.md) · [Data sources](docs/data-availability.md) · [Downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   91,
+   91,
+   [
+    "[Runner](run.py) · [Input plan](configs/replay.json) · [Software checks](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   93,
+   104,
+   [
+    "| [docs](docs/) | Methods, reproduction and data availability |\n",
+    "| [src/virtual_disembodiment](src/virtual_disembodiment/) | Features, windows, models, interventions and scoring |\n",
+    "| [scripts/dev_representation_metrics.py](scripts/dev_representation_metrics.py) | Representation geometry and diagnostic readers |\n",
+    "| [scripts/dev_eeg_subspace.py](scripts/dev_eeg_subspace.py) | EEG-readable subspaces and state edits |\n",
+    "| [examples](examples/) · [tests](tests/) | Generated-data examples and software checks |\n",
+    "| [source_tables](source_tables/) | Aggregate result tables |\n"
+   ]
+  ],
+  [
+   109,
+   110,
+   [
+    "[Source code](https://github.com/M0M0KO/virtual-disembodiment/archive/refs/tags/v0.1.0.zip) · [All downloads](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   113,
+   114,
+   [
+    "Include the [version or commit](docs/replay.md#version-history) you used alongside the metadata in [CITATION.cff](CITATION.cff).\n"
+   ]
+  ],
+  [
+   115,
+   116,
+   [
+    "For the study, cite the manuscript title at the top of this page. For the software, cite the version you used, such as [v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0), or give the exact commit.\n"
+   ]
+  ],
+  [
+   119,
+   120,
+   [
+    "[Terms for derived data and third-party materials](docs/replay.md#data-reuse)\n",
+    "\n",
+    "Code and software documentation are available under the [MIT License](LICENSE). Source recordings retain the provider's terms. Data and software licenses apply separately.\n"
+   ]
+  ],
+  [
+   123,
+   124,
+   [
+    "For reproduction questions, [open an issue](https://github.com/M0M0KO/virtual-disembodiment/issues) with the revision and a sanitized example. Keep participant records, credentials, local paths and private logs out of public issues.\n"
+   ]
+  ]
+ ],
+ "README.zh-CN.md": [
+  [
+   3,
+   6,
+   [
+    "[![Release](https://img.shields.io/github/v/release/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/releases)\n",
+    "[![License](https://img.shields.io/badge/license-MIT-22863a?style=flat)](LICENSE)\n",
+    "[![Data](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](docs/replay.md#data-reuse)\n"
+   ]
+  ],
+  [
+   12,
+   13,
+   [
+    "**本版仓库对应的稿件** · *Decodable physiological information and predictive dependence in a brain–body model of propofol sedation*\n",
+    "\n",
+    "[回顾性训练流程与五张开发图](docs/archived-workflow.md)\n"
+   ]
+  ],
+  [
+   24,
+   25,
+   [
+    "**怎样读结果** · 读出误差衡量近期脑电能否从模型状态中还原，预测误差衡量模型对未来脑电的预测质量。两者都是越低越好。\n"
+   ]
+  ],
+  [
+   26,
+   27,
+   [
+    "**源数据** · [脑电子空间干预](source_tables/eeg_subspace_effects.csv) · [身体输入 · 七项汇总对照与重绘](docs/reproduction.md#body-input-contrasts) · [干预代码](scripts/dev_eeg_subspace.py)\n"
+   ]
+  ],
+  [
+   28,
+   31,
+   [
+    "| 研究问题 | 怎样比较 | 结果及适用范围 |\n"
+   ]
+  ],
+  [
+   36,
+   37,
+   [
+    "平均绝对误差（MAE）衡量读出误差，连续秩概率评分（CRPS）衡量概率预测误差。12.59% 的降幅对应读出恢复。CRPS 差值的区间包含零，研究未进行正式等效性检验。\n",
+    "\n",
+    "直接状态干预的[汇总源表](source_tables/eeg_subspace_effects.csv)覆盖 16 人、1,437 个匹配窗口和 5 个冻结模型种子。统计先在人内汇总种子，再计算参与者级配对效应与区间。\n",
+    "\n",
+    "![定向衰减与匹配随机、未干预两组对照的四项效应及原报告的 95% 区间](docs/contrast-check.svg)\n",
+    "\n",
+    "这张[汇总核对图](examples/plot_contrasts.py)用公开源表重绘。1 秒预测误差与匹配随机干预相比，差值区间包含零。与未干预相比，差值区间排除零。两个对照回答不同的问题。这张衍生图没有重建个体结果或原稿图版。\n"
+   ]
+  ],
+  [
+   40,
+   43,
+   [
+    "在仓库根目录运行，详见[运行说明与适用范围](docs/replay.md)。\n"
+   ]
+  ],
+  [
+   46,
+   48,
+   [
+    "python -B run.py reproduce\n",
+    "```\n",
+    "\n",
+    "从组均值重算七项身体输入减参照的差，绝对容差 1e−12。核对四项干预的已报区间，重绘两张汇总图。个体自助抽样和保护评估需额外输入。\n",
+    "\n",
+    "只需 Python 3.10 或更高版本，在当前版本仓库根目录运行以下命令即可重绘。请选择尚不存在的输出文件名。\n",
+    "\n",
+    "```bash\n",
+    "python -m examples.plot_contrasts contrast-check.svg\n",
+    "```\n",
+    "\n",
+    "以下命令适用于本版源码。[v0.1.0 归档](DOWNLOADS.md)早于本次新增的核查工具。\n",
+    "\n",
+    "### 环境与命令\n",
+    "\n",
+    "需要 Python 3.10 或更高版本。下载源码、进入仓库根目录，创建并激活虚拟环境，再运行示例。\n",
+    "\n",
+    "```bash\n",
+    "python -m pip install -e \".[dynamics]\"\n",
+    "python -m unittest discover -s tests -v\n",
+    "python -m examples.check_readout\n",
+    "python -m examples.check_subspace\n",
+    "python -m examples.check_forecast\n"
+   ]
+  ],
+  [
+   52,
+   53,
+   [
+    "| 示例 | 内容 | 输出 |\n",
+    "| --- | --- | --- |\n",
+    "| [examples.check_readout](examples/check_readout.py) | 在生成数据上比较固定读出和条件匹配读出，校准与评价参与者分离 | 两种读出器的 MAE |\n",
+    "| [examples.check_subspace](examples/check_subspace.py) | 检查子空间的秩、正交性和逐状态位移范数匹配 | 最大位移范数差 |\n",
+    "| [examples.check_forecast](examples/check_forecast.py) | 核对窗口配对和 1、5、15 秒 CRPS 的参与者等权计分 | 两组示例分数，拒绝错位窗口 |\n",
+    "\n",
+    "三个软件示例都使用生成数据。实际核查 12.59% 降幅需要获准的逐人、逐种子误差。读出恢复先在每人内分别平均固定和重新拟合读出的 MAE，再计算各人的相对下降百分比，最后对 16 人等权平均。直接干预独立比较定向衰减与两种对照。5% 门槛另需原验证数据和指定的神经历史对照，三个示例均无法验证该门槛。详见[图表对应与输入说明](docs/reproduction.md)。\n"
+   ]
+  ],
+  [
+   56,
+   57,
+   [
+    "链接指向独立群体重绘。缺失输入与分析入口另列。身体输入图需安装 Matplotlib。\n"
+   ]
+  ],
+  [
+   59,
+   60,
+   [
+    "python -m examples.plot_body body.svg\n",
+    "python -m examples.plot_contrasts comparison.svg\n"
+   ]
+  ],
+  [
+   61,
+   63,
+   []
+  ],
+  [
+   68,
+   74,
+   [
+    "| 图 1 | 计算框架 | [面板数据](docs/panel-guide.zh-CN.md#图-1) | 未提供 |\n",
+    "| [图 2](docs/body.svg) | 读出与预测误差 | [面板数据](docs/panel-guide.zh-CN.md#图-2) | [绘图脚本](examples/plot_body.py) |\n",
+    "| 图 3 | 读出相对误差 | [面板数据](docs/panel-guide.zh-CN.md#图-3) | 未提供 |\n",
+    "| 图 4 | 条件匹配重拟合 | [面板数据](docs/panel-guide.zh-CN.md#图-4) | 未提供 |\n",
+    "| 图 5 | 敏感性与校准 | [面板数据](docs/panel-guide.zh-CN.md#图-5) | 未提供 |\n",
+    "| [图 6](docs/contrast-check.svg) | 状态衰减 | [面板数据](docs/panel-guide.zh-CN.md#图-6) | [绘图脚本](examples/plot_contrasts.py) |\n"
+   ]
+  ],
+  [
+   75,
+   76,
+   [
+    "### 分析细节\n",
+    "\n",
+    "汇总源表给出研究估计值。示例用生成数据演示计算步骤。\n",
+    "\n",
+    "| 图表或分析 | 怎样比较 | 代码与依据 |\n",
+    "| --- | --- | --- |\n",
+    "| 脑电读出 | 比较固定和重新拟合的读出器 | [dev_representation_metrics.py](scripts/dev_representation_metrics.py) · [check_readout.py](examples/check_readout.py) |\n",
+    "| 状态干预 | 逐项比较定向衰减与匹配随机干预、未干预 | [dev_eeg_subspace.py](scripts/dev_eeg_subspace.py) · [eeg_subspace_effects.csv](source_tables/eeg_subspace_effects.csv) |\n",
+    "| 开发集配对统计 | 在受控环境使用获准的逐人、逐种子误差核算读出恢复或直接干预 | [development_summary.py](src/virtual_disembodiment/development_summary.py) |\n",
+    "| 未来 EEG 验证 | 在相同的合格窗口比较两种模型 | [prediction_scores.py](src/virtual_disembodiment/prediction_scores.py) · [fidelity_gate.py](src/virtual_disembodiment/fidelity_gate.py) |\n",
+    "| 干预检查 | 检查秩和位移是否匹配 | [methods.md](docs/methods.md) · [check_subspace.py](examples/check_subspace.py) |\n",
+    "\n",
+    "已有获准输入时，读出恢复可用 `--replay-readout` 按原报告的抽样顺序核对区间。使用 `python -m examples.check_forecast --summary /secure/validation.json` 可从既有的三个时间点汇总分数核对 5% 门槛。两项都不启动训练或保护测试。输入留在仓库外，格式和适用范围见[复现说明](docs/reproduction.md)。\n"
+   ]
+  ],
+  [
+   79,
+   80,
+   [
+    "| 复现任务 | 已含材料 | 额外要求 |\n"
+   ]
+  ],
+  [
+   81,
+   84,
+   [
+    "| L1 · 重绘 | 2 张群体图 | 未提供个体分布 |\n",
+    "| L2 · 复算 | 差值核验 | 重采样需配对记录 |\n",
+    "| L3 · 重跑 | 训练代码 | 获准窗口、角色和检查点 |\n"
+   ]
+  ],
+  [
+   85,
+   86,
+   [
+    "### 依据与限制\n"
+   ]
+  ],
+  [
+   87,
+   88,
+   [
+    "| 分析 | 仓库提供 | 另需输入 |\n",
+    "| --- | --- | --- |\n",
+    "| 未来 EEG 预测 | 因果特征、窗口、原生动力学和概率评分代码 | 原始信号、冻结参与者角色、给药情景、检查点及评价数组 |\n",
+    "| 表征几何与读出恢复 | 几何和 ridge 读出工具、生成数据示例 | 各条件表征、匹配窗口及逐人结果 |\n",
+    "| EEG 可读子空间干预 | 子空间拟合、状态编辑、生成数据示例和四项汇总效应 | 五个冻结模型、评价数组及逐窗干预记录 |\n",
+    "\n",
+    "原研究评价未来 1、5、15 秒 EEG，CRPS 权重分别为 0.2、0.3、0.5。开发读出与模型内干预属于探索性分析。原验证结论和 5% 门槛保持不变。完整方法与输入要求见[复现指南](docs/reproduction.md)。\n",
+    "\n",
+    "[研究方法](docs/methods.md) · [复现说明](docs/reproduction.md) · [数据来源](docs/data-availability.md) · [下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   91,
+   91,
+   [
+    "[运行入口](run.py) · [依赖与输入](configs/replay.json) · [软件检查](tests/test_public_replay.py)\n",
+    "\n"
+   ]
+  ],
+  [
+   93,
+   104,
+   [
+    "| [docs](docs/) | 方法、复现与数据可用性说明 |\n",
+    "| [src/virtual_disembodiment](src/virtual_disembodiment/) | 特征、窗口、模型、干预和评分 |\n",
+    "| [scripts/dev_representation_metrics.py](scripts/dev_representation_metrics.py) | 表征几何与诊断读出 |\n",
+    "| [scripts/dev_eeg_subspace.py](scripts/dev_eeg_subspace.py) | EEG 可读子空间与状态编辑 |\n",
+    "| [examples](examples/) · [tests](tests/) | 生成数据示例与软件检查 |\n",
+    "| [source_tables](source_tables/) | 汇总结果源表 |\n"
+   ]
+  ],
+  [
+   109,
+   110,
+   [
+    "[源码](https://github.com/M0M0KO/virtual-disembodiment/archive/refs/tags/v0.1.0.zip) · [全部下载](DOWNLOADS.md)\n"
+   ]
+  ],
+  [
+   113,
+   114,
+   [
+    "请在 [CITATION.cff](CITATION.cff) 所列信息之外注明实际使用的[版本或提交号](docs/replay.md#version-history)。\n"
+   ]
+  ],
+  [
+   115,
+   116,
+   [
+    "引用研究时，请使用本页开头的英文论文题目。引用软件时，请注明所用版本，如 [v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0)，或给出具体提交。\n"
+   ]
+  ],
+  [
+   119,
+   120,
+   [
+    "[衍生数据与第三方材料的适用条款](docs/replay.md#data-reuse)\n",
+    "\n",
+    "代码与软件文档采用 [MIT 许可证](LICENSE)。原始数据遵循提供方条款，数据许可与软件许可分别适用。\n"
+   ]
+  ],
+  [
+   123,
+   124,
+   [
+    "如有复现问题，请在 [Issues](https://github.com/M0M0KO/virtual-disembodiment/issues) 中注明版本并提供脱敏示例。请勿公开个人记录、凭据、本机路径或私有日志。\n"
+   ]
+  ]
+ ],
+ "docs/archived-workflow.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   22,
+   23,
+   [
+    "Use the [figure environment](../atlas/requirements.txt) separately. The original development atlas needs the authorized tables directory alongside source_data and analysis-summary.json. From the repository root run:\n"
+   ]
+  ],
+  [
+   34,
+   35,
+   [
+    "The three audit_*.py tools in atlas are unmodified [nature-skills scripts](https://github.com/Yuan1z0825/nature-skills/tree/6ea4342e58661a1947bf598a93a4076214a8d8e8/skills/nature-figure/scripts) from Yuan1z0825/nature-skills, under [Apache 2.0](../atlas/LICENSE-Apache-2.0.txt). These replace the older QA helpers.\n"
+   ]
+  ]
+ ],
+ "docs/methods.md": [
+  [
+   4,
+   5,
+   [
+    "The [aggregate contrasts](../source_tables/eeg_subspace_effects.csv) report how targeted and random changes affected the readout and the forecast.\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.md": [
+  [
+   4,
+   6,
+   [
+    "Links show independent group redraws. Missing inputs and analytic entry points are listed separately. Install Matplotlib for the body chart.\n"
+   ]
+  ],
+  [
+   8,
+   10,
+   []
+  ],
+  [
+   15,
+   16,
+   [
+    "[methods.md](../docs/methods.md)\n"
+   ]
+  ],
+  [
+   19,
+   23,
+   [
+    "| 1A–D | Framework only, diagram unavailable | — | — |\n"
+   ]
+  ],
+  [
+   25,
+   27,
+   []
+  ],
+  [
+   32,
+   33,
+   [
+    "[body_contrasts.csv](../source_tables/body_contrasts.csv)\n"
+   ]
+  ],
+  [
+   34,
+   35,
+   [
+    "[plot_body.py](../examples/plot_body.py)\n"
+   ]
+  ],
+  [
+   38,
+   42,
+   [
+    "| 2A | MAE, four targets vs EEG | [body_contrasts.csv](../source_tables/body_contrasts.csv) | [load()](../examples/plot_body.py#L19) |\n",
+    "| 2B | Horizon-specific CRPS unavailable | — | — |\n",
+    "| 2C | Weighted CRPS, 1/5/15 s, three controls | [body_contrasts.csv](../source_tables/body_contrasts.csv) | [load()](../examples/plot_body.py#L19) |\n",
+    "| 2D | CKA and geometry need representations | — | [geometry()](../scripts/dev_representation_metrics.py#L39) |\n"
+   ]
+  ],
+  [
+   44,
+   46,
+   []
+  ],
+  [
+   55,
+   59,
+   [
+    "| 3A–D | Current EEG, history, dosing, slow body, need individual ratios | — | — |\n"
+   ]
+  ],
+  [
+   62,
+   64,
+   []
+  ],
+  [
+   66,
+   67,
+   [
+    "Pair losses by participant and seed for current and past EEG.\n"
+   ]
+  ],
+  [
+   72,
+   76,
+   [
+    "| 4A–B | Current and past EEG, paired refits required | — | [summarize()](../src/virtual_disembodiment/development_summary.py#L43) |\n",
+    "| 4C–D | Participant interactions and interval unavailable | — | [summarize()](../src/virtual_disembodiment/development_summary.py#L43) |\n"
+   ]
+  ],
+  [
+   79,
+   81,
+   []
+  ],
+  [
+   83,
+   84,
+   [
+    "Requires original seed-level losses and calibration roles.\n"
+   ]
+  ],
+  [
+   89,
+   93,
+   [
+    "| 5A–D | Slow body, seeds, recovery counts and leave-one-out checks need individual losses | — | [summarize()](../src/virtual_disembodiment/development_summary.py#L43) |\n"
+   ]
+  ],
+  [
+   95,
+   97,
+   []
+  ],
+  [
+   102,
+   103,
+   [
+    "[eeg_subspace_effects.csv](../source_tables/eeg_subspace_effects.csv)\n"
+   ]
+  ],
+  [
+   104,
+   105,
+   [
+    "[plot_contrasts.py](../examples/plot_contrasts.py)\n"
+   ]
+  ],
+  [
+   108,
+   114,
+   [
+    "| 6A | Current EEG MAE vs random and no edit | [eeg_subspace_effects.csv](../source_tables/eeg_subspace_effects.csv) | [render()](../examples/plot_contrasts.py#L34) |\n",
+    "| 6B | One-second CRPS vs random and no edit | [eeg_subspace_effects.csv](../source_tables/eeg_subspace_effects.csv) | [render()](../examples/plot_contrasts.py#L34) |\n",
+    "| 6C–D | Individual changes unavailable | — | — |\n"
+   ]
+  ]
+ ],
+ "docs/panel-guide.zh-CN.md": [
+  [
+   4,
+   8,
+   [
+    "链接指向独立群体重绘。缺失输入与分析入口另列。身体输入图需安装 Matplotlib。\n"
+   ]
+  ],
+  [
+   10,
+   12,
+   []
+  ],
+  [
+   17,
+   18,
+   [
+    "[methods.md](../docs/methods.md)\n"
+   ]
+  ],
+  [
+   21,
+   27,
+   [
+    "| 1A–D | 框架示意图未附 · Framework only, diagram unavailable | — | — |\n"
+   ]
+  ],
+  [
+   29,
+   31,
+   []
+  ],
+  [
+   36,
+   37,
+   [
+    "[body_contrasts.csv](../source_tables/body_contrasts.csv)\n"
+   ]
+  ],
+  [
+   38,
+   39,
+   [
+    "[plot_body.py](../examples/plot_body.py)\n"
+   ]
+  ],
+  [
+   42,
+   48,
+   [
+    "| 2A | 四个目标 · MAE, four targets vs EEG | [body_contrasts.csv](../source_tables/body_contrasts.csv) | [load()](../examples/plot_body.py#L19) |\n",
+    "| 2B | 缺各时距数据 · Horizon-specific CRPS unavailable | — | — |\n",
+    "| 2C | 加权预测误差 · Weighted CRPS, 1/5/15 s, three controls | [body_contrasts.csv](../source_tables/body_contrasts.csv) | [load()](../examples/plot_body.py#L19) |\n",
+    "| 2D | 需表征 · CKA and geometry need representations | — | [geometry()](../scripts/dev_representation_metrics.py#L39) |\n"
+   ]
+  ],
+  [
+   50,
+   52,
+   []
+  ],
+  [
+   61,
+   67,
+   [
+    "| 3A–D | 四项均需个体比值 · Current EEG, history, dosing, slow body, need individual ratios | — | — |\n"
+   ]
+  ],
+  [
+   70,
+   72,
+   []
+  ],
+  [
+   74,
+   75,
+   [
+    "当前与历史 EEG 按参与者和种子配对损失。\n"
+   ]
+  ],
+  [
+   80,
+   86,
+   [
+    "| 4A–B | 需配对重拟合 · Current and past EEG, paired refits required | — | [summarize()](../src/virtual_disembodiment/development_summary.py#L43) |\n",
+    "| 4C–D | 缺个体交互项 · Participant interactions and interval unavailable | — | [summarize()](../src/virtual_disembodiment/development_summary.py#L43) |\n"
+   ]
+  ],
+  [
+   89,
+   91,
+   []
+  ],
+  [
+   93,
+   94,
+   [
+    "需原始种子级损失及校准角色。\n"
+   ]
+  ],
+  [
+   99,
+   105,
+   [
+    "| 5A–D | 需个体及分种子损失 · Slow body, seeds, recovery counts and leave-one-out checks need individual losses | — | [summarize()](../src/virtual_disembodiment/development_summary.py#L43) |\n"
+   ]
+  ],
+  [
+   107,
+   109,
+   []
+  ],
+  [
+   114,
+   115,
+   [
+    "[eeg_subspace_effects.csv](../source_tables/eeg_subspace_effects.csv)\n"
+   ]
+  ],
+  [
+   116,
+   117,
+   [
+    "[plot_contrasts.py](../examples/plot_contrasts.py)\n"
+   ]
+  ],
+  [
+   120,
+   126,
+   [
+    "| 6A | 两个对照 · Current EEG MAE vs random and no edit | [eeg_subspace_effects.csv](../source_tables/eeg_subspace_effects.csv) | [render()](../examples/plot_contrasts.py#L34) |\n",
+    "| 6B | 两个对照 · One-second CRPS vs random and no edit | [eeg_subspace_effects.csv](../source_tables/eeg_subspace_effects.csv) | [render()](../examples/plot_contrasts.py#L34) |\n",
+    "| 6C–D | 缺个体变化 · Individual changes unavailable | — | — |\n"
+   ]
+  ]
+ ],
+ "docs/replay.md": [
+  [
+   15,
+   16,
+   [
+    "[run.py](../run.py) prints the output directory. Use `python -B run.py reproduce --out outputs/check` for the combined check and `python -B run.py prepare` to export the [input plan](../configs/replay.json). The [manifest](../MANIFEST.csv) records byte counts and SHA-256 for tracked files except itself. Use the original bytes from the commit ZIP. Verification covers listed files. Each standalone analysis checks its own dependencies.\n"
+   ]
+  ],
+  [
+   17,
+   18,
+   [
+    "在仓库根目录使用独立环境。verify 校验清单，statistics 核查统计，figures 绘图，reproduce 合并执行，prepare 导出依赖清单。输出目录须为新目录。单独复算与绘图不要求说明文件保持原样。\n"
+   ]
+  ],
+  [
+   21,
+   22,
+   [
+    "Recalculate seven body-minus-reference differences from group means (absolute tolerance 1e−12). Check the reported intervals for four edit effects. Redraw two aggregate charts. Participant bootstraps and protected evaluations require separate inputs.\n"
+   ]
+  ],
+  [
+   23,
+   24,
+   [
+    "从组均值重算七项身体输入减参照的差，绝对容差 1e−12。核对四项干预的已报区间，重绘两张汇总图。个体自助抽样和保护评估需额外输入。\n"
+   ]
+  ],
+  [
+   33,
+   34,
+   [
+    "[Snapshot before the replay update](https://github.com/M0M0KO/virtual-disembodiment/tree/39ee03ba3f57a50640605d14d51b039232ebc002) · [ZIP](https://github.com/M0M0KO/virtual-disembodiment/archive/39ee03ba3f57a50640605d14d51b039232ebc002.zip)\n"
+   ]
+  ],
+  [
+   35,
+   36,
+   [
+    "[Original v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/tree/c59bb69eef3284536c82ee6ffc64e8c57eb7ae08) · [Release](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0)\n"
+   ]
+  ],
+  [
+   37,
+   38,
+   [
+    "For an earlier study version, use the exact revision cited by the authors. The pre-update snapshot identifies the previous repository state only.\n"
+   ]
+  ],
+  [
+   39,
+   67,
+   [
+    "复核历史研究请优先使用文中指定的版本。上方整理前快照只用于追溯本次更新。\n"
+   ]
+  ]
+ ],
+ "docs/reproduction.md": [
+  [
+   1,
+   3,
+   []
+  ],
+  [
+   23,
+   24,
+   [
+    "| 6 · Direct-state attenuation | [Redraw four public aggregates](../examples/plot_contrasts.py) or recompute contrasts from authorized losses. | Original matched records and model checkpoints for an independent end-to-end rerun. |\n"
+   ]
+  ],
+  [
+   25,
+   26,
+   [
+    "The [direct-state source table](../source_tables/eeg_subspace_effects.csv) includes the four pairwise effect and interval rows from the completed development summary, without participant records. Its aggregate parent summary has SHA-256 `c6ed8a8e50f3c4628d54bbe6fd77ef8f1e352cc0cd38ca11cdbec1fc206aaea3`. The [archived subspace source](../scripts/dev_eeg_subspace.py) has SHA-256 `d6b506ffd877e5238941668c84ea340162e39b9d6776c0d9bca68b8bd1bf1d21`.\n"
+   ]
+  ],
+  [
+   31,
+   32,
+   [
+    "Run `python -m examples.plot_contrasts contrasts.svg` from the repository root. This standard-library command accepts a new output path, checks that each control appears once per metric, and plots the reported point estimates and intervals. The [preview](contrast-check.svg) uses original units for MAE and millionths for 1-s CRPS. Each effect subtracts its specified control from the targeted condition. This is a derived view of the aggregate table. It cannot recover participant-level variance.\n"
+   ]
+  ],
+  [
+   49,
+   50,
+   [
+    "Each command prints aggregate JSON. Reported intervals use the 2.5th and 97.5th percentiles of independent participant resamples. Comparing rounded point estimates with the manuscript is meaningful only with the original matched inputs. Exact recreation of the historical interval endpoints also requires the original ordering and resampling state. [Unit tests](../tests/test_development_summary.py) use generated losses, with unequal denominators that expose a ratio of group means.\n"
+   ]
+  ],
+  [
+   73,
+   74,
+   [
+    "Run `python -m examples.plot_body body.svg` with Matplotlib 3.6 or later. Use a new output name. The [seven aggregate contrasts](../source_tables/body_contrasts.csv) come from the information profile and weighted forecast summaries. Each row compares genuine body input with a reference in the matched sample of 16 participants. The weighted scores cover 1, 5 and 15 seconds across 1,437 matched windows.\n"
+   ]
+  ]
+ ],
+ "CITATION.cff": [
+  [
+   3,
+   5,
+   []
+  ]
+ ],
+ "pyproject.toml": [
+  [
+   6,
+   7,
+   [
+    "version = \"0.1.0\"\n"
+   ]
+  ]
+ ],
+ "src/virtual_disembodiment/__init__.py": [
+  [
+   50,
+   51,
+   [
+    "__version__ = \"0.1.0\"\n"
+   ]
+  ]
+ ]
+}

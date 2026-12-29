@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "project": "virtual-disembodiment",
+  "scope": "open_data_stages_A_B_C_with_prospective_handoff",
+  "split": {
+    "seed": 20261025,
+    "ratios": [
+      0.6,
+      0.2,
+      0.2
+    ]
+  },
+  "screening_seeds": [
+    3101,
+    3102,
+    3103
+  ],
+  "final_seeds": [
+    3101,
+    3102,
+    3103,
+    3104,
+    3105
+  ],
+  "preprocessing": {
+    "eeg_grid_hz": 125,
+    "ecg_grid_hz": 250,
+    "eeg_unit": "uV",
+    "ecg_unit": "mV",
+    "eeg_bandpass_hz": [
+      0.5,
+      45.0
+    ],
+    "filter_order": 4,
+    "eeg_max_hold_sec": 0.016,
+    "ecg_max_hold_sec": 0.008,
+    "gap_filter_warmup_sec": 10,
+    "min_observed_fraction": 0.8,
+    "eeg_saturation_uv": 187.5,
+    "causal_flat_variance_uv2": 50.0,
+    "causal_flat_detection_sec": 10,
+    "feature_sec": 1,
+    "bands_hz": {
+      "delta": [
+        0.5,
+        4.0
+      ],
+      "theta": [
+        4.0,
+        8.0
+      ],
+      "alpha": [
+        8.0,
+        13.0
+      ],
+      "beta": [
+        13.0,
+        30.0
+      ],
+      "gamma": [
+        30.0,
+        45.0
+      ]
+    },
+    "artifact_regression_lags_sec": [
+      0.0,
+      0.008,
+      0.016
+    ],
+    "source_annotations": "audit_and_target_quality_only; history masks are causal",
+    "pipelines": [
+      "conservative",
+      "cardiac_robust"
+    ],
+    "r_peak": {
+      "bandpass_hz": [
+        5.0,
+        25.0
+      ],
+      "integration_sec": 0.15,
+      "threshold_history_sec": 8,
+      "threshold_sd": 1.0,
+      "refractory_sec": 0.25,
+      "rr_range_sec": [
+        0.3,
+        2.0
+      ]
+    },
+    "workers": 4
+  },
+  "forecast": {
+    "contexts_sec": [
+      60,
+      180,
+      600
+    ],
+    "primary_context_sec": 60,
+    "horizons_sec": [
+      1,
+      5,
+      15
+    ],
+    "horizon_weights": [
+      0.2,
+      0.3,
+      0.5
+    ],
+    "tasks": [
+      "forced_simulation",
+      "autonomous_forecast"
+    ],
+    "future_physiology_allowed": false,
+    "clinical_labels_as_inputs_allowed": false,
+    "train_window_stride_sec": 1,
+    "evaluation_window_stride_sec": 5
+  },
+  "models": {
+    "pilot_parameter_range": [
+      10000000,
+      50000000
+    ],
+    "main_parameter_range": [
+      100000000,
+      400000000
+    ],
+    "main_scaling_condition": "validation learning curves and fidelity gate",
+    "architectures": [
+      "causal_transformer",
+      "gated_recurrent"
+    ],
+    "comparators": [
+      "persistence",
+      "var",
+      "linear_gaussian_state_space",
+      "brain_only_recurrent",
+      "long_context_neural_transformer",
+      "feedforward_multimodal",
+      "shared_driver",
+      "memory_replacement",
+      "metadata_missingness",
+      "drug_only",
+      "procedure_time_only",
+      "body_only"
+    ],
+    "initializations": [
+      "scratch",
+      "sleepfm_frozen",
+      "labram_frozen"
+    ],
+    "pretrained_weight_terms": "noncommercial constraints and training overlap must be preserved",
+    "pilot_dimension": 256,
+    "pilot_layers": 8,
+    "main_dimension": 768,
+    "main_layers": 12
+  },
+  "training": {
+    "optimizer": "AdamW",
+    "learning_rates": [
+      3e-05,
+      0.0001,
+      0.0003
+    ],
+    "weight_decays": [
+      0.01,
+      0.1
+    ],
+    "loss_weights": [
+      [
+        0.1,
+        0.1,
+        0.1
+      ],
+      [
+        0.3,
+        0.1,
+        0.1
+      ]
+    ],
+    "neural_loss_coefficient": 1.0,
+    "warmup_fraction": 0.05,
+    "gradient_clip": 1.0,
+    "max_epochs": 80,
+    "patience": 12,
+    "participant_first_batch_size": 32,
+    "windows_per_participant_per_epoch": 64,
+    "selection_metric": "participant_averaged_neural_crps_only",
+    "natural_and_disconnection_trained_variants_separate": true,
+    "precision": "bfloat16_with_float32_losses"
+  },
+  "fidelity_gate": {
+    "nominal_coverage": 0.9,
+    "coverage_range": [
+      0.85,
+      0.95
+    ],
+    "minimum_relative_improvement": 0.05,
+    "equivalence_tolerance": 0.01,
+    "protected_test_requires_gate": true
+  },
+  "interventions": {
+    "gains": [
+      1.0,
+      0.75,
+      0.5,
+      0.25,
+      0.0
+    ],
+    "random_damage_masks": 100,
+    "damage_seeds": [
+      7111,
+      7112,
+      7113
+    ],
+    "timing_shifts_sec": [
+      1,
+      5,
+      15
+    ],
+    "paired_innovations": true,
+    "rescue_denominator_tolerance": 1e-08,
+    "rescue_conditions": [
+      "original_interface",
+      "phase_shifted",
+      "participant_swapped",
+      "autonomous_peripheral",
+      "closed_loop_synthetic",
+      "memory_replacement"
+    ],
+    "oracle_assimilation": "separate-labelled-secondary-only"
+  },
+  "statistics": {
+    "cluster_bootstrap_resamples": 10000,
+    "alpha": 0.05,
+    "multiplicity": "Holm",
+    "biological_unit": "participant",
+    "average_seeds_before_biological_contrast": true
+  }
+}

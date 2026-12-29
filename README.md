@@ -1,74 +1,124 @@
 # Virtual Disembodiment
 
-[中文](README.zh-CN.md) · [Code v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0) · [Methods](docs/methods.md) · [Reproduction](docs/reproduction.md)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat)](#getting-started)
+[![Release](https://img.shields.io/badge/release-v0.1.1-286090?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.1)
+[![Code license](https://img.shields.io/badge/code-MIT-22863a?style=flat)](LICENSE)
+[![Data license](https://img.shields.io/badge/data-source%20terms-007973?style=flat)](data/LICENSE.md)
+[![Repository size](https://img.shields.io/github/repo-size/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment)
+[![Stars](https://img.shields.io/github/stars/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/stargazers)
+[![Forks](https://img.shields.io/github/forks/M0M0KO/virtual-disembodiment?style=flat)](https://github.com/M0M0KO/virtual-disembodiment/forks)
 
-Code accompanying *Decodable physiological information and predictive dependence in a brain–body model of propofol sedation*.
+[中文](README.zh-CN.md) · [Main findings](#main-findings) · [Getting started](#getting-started) · [Figures and analyses](#figures-and-analyses) · [Reproduction scope](#reproduction-scope) · [Data availability](#data-availability)
 
-## Research question
+**Manuscript** · *Decodable physiological information and predictive dependence in a brain–body model of propofol sedation*
 
-How does body input change the internal representations of an EEG forecasting model? Does the information accessible to a reader correspond to the information used by the model's native forecast?
+## Overview
 
-We study EEG, peripheral physiology and a specified dosing scenario during propofol sedation. We compare internal information organization, EEG accessibility and future-EEG prediction. Readers are fit on calibration participants and scored on distinct evaluation participants.
+A decoder can recover recent EEG activity from a model’s internal state. Does the model use that information to forecast the next second?
+
+We studied EEG and peripheral physiology during propofol sedation. Weakening directions that carried EEG information **made recent EEG harder to decode**. The change in forecast error one second ahead remained uncertain.
+
+We examined how peripheral signals affected the model’s representations, EEG readout and forecast under a specified dosing scenario. We fitted readouts on calibration participants and evaluated them on a separate group.
 
 ## Main findings
 
-| Question | Result |
-| --- | --- |
-| Does body input change the representation? | Genuine body input improved linear access to slow physiological features. The original future-EEG comparison did not meet the prespecified 5% improvement criterion. |
-| Can EEG accessibility recover after a history-pathway change? | Refitting an equal-capacity reader reduced current-EEG diagnostic MAE under directed attenuation by a mean **12.59%** relative to the fixed reader, with a **95% interval of 10.82–14.42%**, across **16 matched evaluation participants**. |
-| Does the native forecast depend on EEG-readable directions? | Attenuating four calibration-defined EEG-readable directions increased current-EEG readout MAE by **0.07635** relative to a rank- and displacement-matched random control. The corresponding 1-s forecast CRPS difference was **+0.00000349**, with a **95% interval from −0.00001698 to +0.00002374**. |
+**Reading Figure 2** · The readout measures access to recent EEG. The forecast measures how well the model predicts future EEG. Lower error is better for both.
 
-Readout MAE measures access to recent observed EEG in the model state; CRPS measures the native probabilistic forecast of future EEG. The 12.59% reduction describes readout recovery. The direct-state CRPS contrast spans zero; formal equivalence remains untested.
+![Reading Figure 2](figures/main/Figure_2.png)
 
-The [direct-state source table](source_tables/eeg_subspace_effects.csv) covers 16 participants, 1,437 matched windows and five frozen model seeds. Seeds are averaged within participants before paired participant-level effects and intervals are computed.
+**Source data** · [EEG subspace effects](data/panels/eeg_subspace_effects.csv) · [Body inputs · seven contrasts and redraw](docs/reproduction.md#body-input-contrasts) · [Intervention code](scripts/dev_eeg_subspace.py)
 
-## Quick start
+| Question | Comparison | Findings and scope |
+| --- | --- | --- |
+| Does body input change the representation? | We assessed access to slow peripheral signals and forecast performance separately. | Genuine body input improved linear access to slow physiological features. The original future-EEG comparison did not meet the prespecified 5% improvement criterion. |
+| Can a new readout recover access to recent EEG? | We compared a fixed readout with a refitted readout of the same capacity after changing the history pathway. | Refitting an equal-capacity reader reduced current-EEG diagnostic MAE under directed attenuation by a mean **12.59%** relative to the fixed reader, with a **95% interval of 10.82–14.42%**, across **16 matched evaluation participants**. |
+| Does the forecast rely on the same directions? | We matched random and targeted changes by rank and displacement norm. | Attenuating four calibration-defined EEG-readable directions increased current-EEG readout MAE by **0.07635** relative to a rank- and displacement-matched random control. The corresponding 1-s forecast CRPS difference was **+0.00000349**, with a **95% interval from −0.00001698 to +0.00002374**. |
 
-Use Python 3.10 or later. Download the source, enter the repository root, and create and activate a virtual environment before running:
+[Study details and supplementary results](docs/analysis-guide.md)
+
+## Getting started
+
+### Environment and commands
+
+From the repository root, install the dependencies in a clean Python environment. Check the files and recalculate the public statistics.
 
 ```bash
-python -m pip install -e ".[dynamics]"
-python -m unittest discover -s tests -v
-python -m examples.check_readout
-python -m examples.check_subspace
+python -m pip install -r configs/requirements-replay.txt
+python -B run.py verify
+python -B run.py statistics
 ```
 
-| Example | What it checks | Output |
+### Expected output
+
+Recompute seven group differences, 45 forecast contrasts and four refit effects. Holm uses saved probabilities. Participant bootstraps need paired records. The statistics and figure commands print their output directories.
+
+### Redraw the manuscript figures
+
+Figures 1–6 show the original artwork. Independent scripts redraw group summaries. Individual trajectories require authorized inputs.
+
+```bash
+python -B run.py figures
+```
+
+To run all three steps together, use `python -B run.py reproduce`. See the [command guide](docs/native-commands.md) for the original workflows.
+
+## Figures and analyses
+
+| Figure | Analysis | Source data | Code |
+| --- | --- | --- | --- |
+| [Figure 1](figures/main/Figure_1.png) | Computational framework | [Panel data](docs/panel-guide.md#figure-1) | [Plot script](src/visualization/overview.py) |
+| [Figure 2](figures/main/Figure_2.png) | Readout and forecast errors | [Panel data](docs/panel-guide.md#figure-2) | [Plot script](src/visualization/plot_body.py) |
+| [Figure 3](figures/main/Figure_3.png) | Relative readout errors | [Panel data](docs/panel-guide.md#figure-3) | Artwork only |
+| [Figure 4](figures/main/Figure_4.png) | Condition-matched refitting | [Panel data](docs/panel-guide.md#figure-4) | [Plot script](src/visualization/refits.py) |
+| [Figure 5](figures/main/Figure_5.png) | Sensitivity and calibration | [Panel data](docs/panel-guide.md#figure-5) | [Plot script](src/visualization/refits.py) |
+| [Figure 6](figures/main/Figure_6.png) | State attenuation | [Panel data](docs/panel-guide.md#figure-6) | [Plot script](src/visualization/plot_contrasts.py) |
+
+[Code origins and paired analysis](docs/recovery.md) · Run python -B scripts/check_recovery.py to check the mean interaction in Figure 4.
+
+## Reproduction scope
+
+| Reproduction task | Included materials | Additional requirements |
 | --- | --- | --- |
-| `examples.check_readout` | Fixed and condition-matched readers on generated data with disjoint calibration and evaluation participants | MAE for both readers |
-| `examples.check_subspace` | Subspace rank, orthogonality and matched per-state displacement norms | Maximum displacement-norm difference |
+| L1 · Redraw figures | [Panel tables](data/panels) · [Plotting code](src/visualization) | Individual distributions unavailable |
+| L2 · Check statistics | [Group differences and Holm correction](docs/analysis-guide.md) | Paired records for bootstrap |
+| L3 · Rerun experiments | [Methods and input requirements](docs/reproduction.md) | Approved windows, roles and checkpoints |
 
-Both examples verify reader and intervention operators without recordings or model checkpoints.
+[Detailed methods, results and limitations](docs/analysis-guide.md)
 
-## Reproduction coverage
-
-| Analysis | Included here | Additional study inputs |
-| --- | --- | --- |
-| Future-EEG prediction | Causal features, windows, native dynamics and probabilistic scoring | Source signals, frozen participant roles, dosing scenario, checkpoints and evaluation arrays |
-| Representation geometry and reader recovery | Geometry and ridge utilities, generated-data examples | Condition-specific states, matched windows and participant-level results |
-| EEG-readable subspace intervention | Subspace fitting, state edits, generated-data example and four aggregate effects | Five frozen models, evaluation arrays and per-window intervention records |
-
-The original study scores 1-, 5- and 15-s EEG targets with CRPS weights of 0.2, 0.3 and 0.5. Development readouts and model interventions are exploratory analyses; the original validation conclusion and 5% criterion are unchanged. See the [reproduction guide](docs/reproduction.md) for methods and input requirements.
+[Statistical replay and input requirements](docs/replay.md)
 
 ## Repository structure
 
-| Location | Contents |
+| Path | Contents |
 | --- | --- |
-| [`docs/`](docs/) | Methods, reproduction and data availability |
-| [`src/virtual_disembodiment/`](src/virtual_disembodiment/) | Features, windows, models, interventions and scoring |
-| [`scripts/dev_representation_metrics.py`](scripts/dev_representation_metrics.py) | Representation geometry and diagnostic readers |
-| [`scripts/dev_eeg_subspace.py`](scripts/dev_eeg_subspace.py) | EEG-readable subspaces and state edits |
-| [`examples/`](examples/) · [`tests/`](tests/) | Generated-data examples and software checks |
-| [`source_tables/`](source_tables/) | Aggregate result tables |
+| [run.py](run.py) | Check, compute, draw or restore the original layout |
+| [configs](configs) | Settings, environment and path map |
+| [src](src) | Methods, statistics and plotting code |
+| [scripts](scripts) | Workflow tools and original entry points |
+| [data](data) | Released inputs and reference values |
+| [figures](figures) | Available figures or independent previews |
+| [examples](examples) | Software examples |
+| [tests](tests) | Layout checks and original test suite |
+| [docs](docs) | Panel guide, methods and access conditions |
 
-## Data
+[Path map](configs/paths.csv) · [Running original commands](docs/layout.md)
+
+## Data availability
 
 Source recordings are available from [DOSE-I v1](https://doi.org/10.5281/zenodo.18483292), under the provider's data-use terms. This repository distributes research code and aggregate source tables. Participant-level recordings, trained models and the complete study input manifests are not included in this version. See [data availability](docs/data-availability.md) for details.
 
+[Earlier release · v0.1.0](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.0) · [Latest release · v0.1.1](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.1) · [Data sources and terms](data/LICENSE.md) · [All downloads](DOWNLOADS.md)
+
 ## Citation
 
-Cite the study using the manuscript title above. When citing code, include the [repository URL](https://github.com/M0M0KO/virtual-disembodiment) and the version used; the existing research-code release is `v0.1.0`.
+For the software, cite Jiatao Yan, [v0.1.1](https://github.com/M0M0KO/virtual-disembodiment/releases/tag/v0.1.1), using [CITATION.cff](CITATION.cff). If you use a different [tag or commit](docs/replay.md#version-history), cite that revision.
+
+First release · 2026-11-26 UTC
 
 ## License
 
-Code and software documentation are available under the [MIT License](LICENSE). Source recordings retain the provider's terms; data and software licenses apply separately.
+The authors’ code is available under the [MIT License](LICENSE). See the [terms for data and figures](data/LICENSE.md). Third-party materials retain their original terms.
+
+## Contact
+
+For questions about reproduction, please open an [issue](https://github.com/M0M0KO/virtual-disembodiment/issues) with the software version, command, relevant figure or analysis and observed output. Please omit personal data and restricted materials.

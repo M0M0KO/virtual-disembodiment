@@ -22,3 +22,11 @@ dist/
 /workflow/
 /private_materials/
 *.log
+readout_seeds.csv
+state_losses.csv
+validation.json
+
+/atlas/source_data/
+/atlas/tables/
+/atlas/figures/
+/atlas/qa/

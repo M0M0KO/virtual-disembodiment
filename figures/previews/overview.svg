@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="205" viewBox="0 0 980 205">
+<rect width="980" height="205" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#143348">
+<text x="22" y="35" font-size="22" font-weight="bold">Virtual disembodiment · Figure 1</text>
+<rect x="20" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="33" y="84" fill="#007a79" font-size="14">01</text>
+<text x="33" y="110" font-size="16" font-weight="bold">EEG histories</text>
+<text x="33" y="135" font-size="15">Body input conditions</text>
+<rect x="257" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="270" y="84" fill="#007a79" font-size="14">02</text>
+<text x="270" y="110" font-size="16" font-weight="bold">Model states</text>
+<text x="270" y="135" font-size="15">Readout and forecast</text>
+<rect x="494" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="507" y="84" fill="#007a79" font-size="14">03</text>
+<text x="507" y="110" font-size="16" font-weight="bold">History attenuation</text>
+<text x="507" y="135" font-size="15">Fixed and refitted readers</text>
+<rect x="731" y="58" width="225" height="97" rx="6" fill="#ecf4f5"/>
+<text x="744" y="84" fill="#007a79" font-size="14">04</text>
+<text x="744" y="110" font-size="16" font-weight="bold">State intervention</text>
+<text x="744" y="135" font-size="15">Targeted and random</text>
+<text x="22" y="185" font-size="14">Independent guide to the study design. See the panel index for available inputs.</text></g></svg>

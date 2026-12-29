@@ -1,0 +1,14 @@
+{
+  "prepare": [],
+  "statistics": [
+    "scripts/contrasts.py",
+    "source_tables/body_contrasts.csv",
+    "source_tables/eeg_subspace_effects.csv"
+  ],
+  "figures": [
+    "examples/plot_body.py",
+    "examples/plot_contrasts.py",
+    "source_tables/body_contrasts.csv",
+    "source_tables/eeg_subspace_effects.csv"
+  ]
+}

@@ -32,7 +32,11 @@ def checked_arrays(path):
     mask=a['neural_target_mask']
     if not np.isfinite(a['observed_neural'][mask]).all():raise ValueError('Observed neural targets include unmasked nonfinite values')
     for name in ('participant_id','recording_id'):
-        if a[name].dtype.kind not in 'US' or any(not str(x) for x in a[name]):raise ValueError('Empty or non-text source identity')
+        ids = a[name]
+        if ids.dtype.kind == 'S':
+            ids = a[name] = np.char.decode(ids, 'utf-8', errors='strict')
+        if ids.dtype.kind != 'U' or any(not x.strip() or x != x.strip() for x in ids.tolist()):
+            raise ValueError("Source identities must be nonempty text without outer whitespace")
     keys=window_keys(a)
     if len(set(keys))!=len(keys):raise ValueError('Repeated forecast key would double count a window')
     return a
@@ -45,6 +49,8 @@ def window_keys(arrays):
 def matched_arrays(left,right):
     """Require the full common eligible sample, never silently intersect outcomes."""
     lk,rk=window_keys(left),window_keys(right)
+    if len(lk) != len(set(lk)) or len(rk) != len(set(rk)):
+        raise ValueError("Repeated forecast key in paired inputs")
     if set(lk)!=set(rk):raise ValueError('Models use different windows; declare a common eligible cohort before comparison')
     index={k:i for i,k in enumerate(rk)};order=np.asarray([index[k] for k in lk])
     aligned={k:v[order] for k,v in right.items()}

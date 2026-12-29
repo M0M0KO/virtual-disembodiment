@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Cite this software with the exact commit used. Cite the associated study separately."
+type: software
+version: "0.1.1"
+date-released: 2026-12-28
+title: "Virtual Disembodiment"
+authors:
+  - family-names: Yan
+    given-names: Jiatao
+repository-code: "https://github.com/M0M0KO/virtual-disembodiment"
